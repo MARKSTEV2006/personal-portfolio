@@ -5,11 +5,117 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio of Mark Steven S. Punto, Information Technology student and aspiring full-stack developer.">
     <title>Mark Steven S. Punto | Portfolio</title>
+    <!-- Critical loading screen styles and startup logic -->
+    <style>
+        #portfolioLoader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            background: #0b1120;
+            color: #f1f5f9;
+            font-family: Inter, Arial, sans-serif;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity .28s ease, visibility .28s ease;
+        }
+        html.portfolio-loading #portfolioLoader {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        html.loader-light #portfolioLoader {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .loader-content { text-align: center; padding: 24px; }
+        .loader-brand {
+            font-size: clamp(38px, 8vw, 52px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.2;
+        }
+        .loader-brand span { color: #60a5fa; }
+        html.loader-light .loader-brand span { color: #2563eb; }
+        .loader-track {
+            width: 148px;
+            height: 3px;
+            margin: 20px auto 12px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #26354c;
+        }
+        html.loader-light .loader-track { background: #dce4ee; }
+        .loader-track::after {
+            content: "";
+            display: block;
+            width: 45%;
+            height: 100%;
+            border-radius: inherit;
+            background: #60a5fa;
+            animation: portfolio-loading-bar .8s ease-in-out infinite alternate;
+        }
+        html.loader-light .loader-track::after { background: #2563eb; }
+        .loader-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #a3b2c7;
+        }
+        html.loader-light .loader-label { color: #475569; }
+        @keyframes portfolio-loading-bar {
+            from { transform: translateX(-15%); }
+            to { transform: translateX(140%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #portfolioLoader { transition: none; }
+            .loader-track::after { animation: none; }
+        }
+    </style>
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const started = performance.now();
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            try {
+                if (localStorage.getItem('portfolio-theme') === 'light') {
+                    root.classList.add('loader-light');
+                }
+            } catch (_) {}
+            root.classList.add('portfolio-loading');
+            function hideLoader() {
+                root.classList.remove('portfolio-loading');
+            }
+            // Safety timeout: never trap visitors behind a slow resource.
+            const safetyTimer = window.setTimeout(hideLoader, 3000);
+            window.addEventListener('load', () => {
+                const delay = reduceMotion ? 0 : Math.max(0, 650 - (performance.now() - started));
+                window.setTimeout(() => {
+                    window.clearTimeout(safetyTimer);
+                    hideLoader();
+                }, delay);
+            }, { once: true });
+            // Keep keyboard navigation and back/forward restores usable.
+            window.addEventListener('keydown', hideLoader, { once: true });
+            window.addEventListener('pageshow', event => {
+                if (event.persisted) hideLoader();
+            });
+        })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script src="js/script.js" defer></script>
 </head>
 <body>
+    <div id="portfolioLoader" aria-hidden="true">
+        <div class="loader-content">
+            <div class="loader-brand">PUNTO<span>.</span></div>
+            <div class="loader-track"></div>
+            <div class="loader-label">LOADING</div>
+        </div>
+    </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="header">
         <nav class="navbar" aria-label="Main navigation">
@@ -58,7 +164,7 @@
                     <div class="detail-item"><i class="fas fa-user-graduate" aria-hidden="true"></i><div><h4>Degree</h4><p>BS Information Technology</p></div></div>
                     <div class="detail-item"><i class="fas fa-university" aria-hidden="true"></i><div><h4>University</h4><p>Davao Oriental State University</p></div></div>
                     <div class="detail-item"><i class="fas fa-code" aria-hidden="true"></i><div><h4>Career Interest</h4><p>Full-Stack Development</p></div></div>
-                    <div class="detail-item"><i class="fas fa-location-dot" aria-hidden="true"></i><div><h4>Location</h4><p>Davao Oriental, Philippines</p></div></div>
+                    <div class="detail-item"><i class="fas fa-location-dot" aria-hidden="true"></i><div><h4>Location</h4><p>Poblacion, Caraga, Davao Oriental</p></div></div>
                 </div>
             </div>
         </section>
@@ -182,7 +288,7 @@
                             <i class="fas fa-arrow-up-right-from-square contact-arrow" aria-hidden="true"></i>
                         </a>
                     </div>
-                    <div class="contact-location"><i class="fas fa-location-dot" aria-hidden="true"></i> Davao Oriental, Philippines</div>
+                    <div class="contact-location"><i class="fas fa-location-dot" aria-hidden="true"></i> Poblacion, Caraga, Davao Oriental</div>
                 </div>
                 <div class="contact-message">
                     <p class="contact-eyebrow">LET'S CONNECT</p>
